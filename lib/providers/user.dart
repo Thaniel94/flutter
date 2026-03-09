@@ -32,6 +32,7 @@ enum DashboardWidget {
   routines('routines'),
   nutrition('nutrition'),
   weight('weight'),
+  healthConnect('healthConnect'),
   measurements('measurements'),
   calendar('calendar');
 

@@ -31,6 +31,7 @@ import 'package:wger/providers/base_provider.dart';
 import 'package:wger/providers/body_weight.dart';
 import 'package:wger/providers/exercises.dart';
 import 'package:wger/providers/gallery.dart';
+import 'package:wger/providers/health_connect.dart';
 import 'package:wger/providers/measurement.dart';
 import 'package:wger/providers/nutrition.dart';
 import 'package:wger/providers/routines.dart';
@@ -203,6 +204,13 @@ class MainApp extends StatelessWidget {
           ),
           update: (context, base, previous) =>
               previous ?? BodyWeightProvider(WgerBaseProvider(base)),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, HealthConnectProvider>(
+          create: (context) => HealthConnectProvider(
+            WgerBaseProvider(Provider.of(context, listen: false)),
+          ),
+          update: (context, base, previous) =>
+              previous ?? HealthConnectProvider(WgerBaseProvider(base)),
         ),
         ChangeNotifierProxyProvider<AuthProvider, GalleryProvider>(
           create: (context) => GalleryProvider(

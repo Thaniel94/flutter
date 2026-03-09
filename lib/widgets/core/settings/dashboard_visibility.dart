@@ -42,6 +42,8 @@ class SettingsDashboardVisibility extends StatelessWidget {
           return i18n.nutritionalPlans;
         case DashboardWidget.trophies:
           return i18n.trophies;
+        case DashboardWidget.healthConnect:
+          return i18n.healthConnect;
       }
     }
 

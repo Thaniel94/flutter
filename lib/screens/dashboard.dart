@@ -23,6 +23,7 @@ import 'package:wger/l10n/generated/app_localizations.dart';
 import 'package:wger/providers/user.dart';
 import 'package:wger/widgets/core/app_bar.dart';
 import 'package:wger/widgets/dashboard/calendar.dart';
+import 'package:wger/widgets/dashboard/widgets/health_connect.dart';
 import 'package:wger/widgets/dashboard/widgets/measurements.dart';
 import 'package:wger/widgets/dashboard/widgets/nutrition.dart';
 import 'package:wger/widgets/dashboard/widgets/routines.dart';
@@ -48,6 +49,8 @@ class DashboardScreen extends StatelessWidget {
         return const DashboardNutritionWidget();
       case DashboardWidget.trophies:
         return const DashboardTrophiesWidget();
+      case DashboardWidget.healthConnect:
+        return const DashboardHealthConnectWidget();
     }
   }
 
