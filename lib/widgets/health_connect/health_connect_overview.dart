@@ -17,7 +17,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:wger/helpers/health_connect.dart';
 import 'package:wger/providers/health_connect.dart';
 
 class HealthConnectOverview extends StatelessWidget {
@@ -31,9 +30,9 @@ class HealthConnectOverview extends StatelessWidget {
       children: [
         ElevatedButton(
           onPressed: () async {
-            await importHealthData();
+            await _provider.importHealthData();
           },
-          child: Text("Test Health Connect"),
+          child: const Text('Test Health Connect'),
         )
       ],
     );

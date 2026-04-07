@@ -26,24 +26,34 @@ class HealthConnectEntry {
   @JsonKey(required: true)
   int? id;
 
-  @JsonKey(required: true, fromJson: stringToNum, toJson: numToString)
-  late num healthconnect = 0;
+  // @JsonKey(required: true, fromJson: stringToNum, toJson: numToString)
+  // late num healthconnect = 0;
 
   @JsonKey(required: true, fromJson: utcIso8601ToLocalDate, toJson: dateToUtcIso8601)
   late DateTime date;
 
-  HealthConnectEntry({this.id, healthconnect, DateTime? date}) {
-    this.date = date ?? DateTime.now();
+  @JsonKey(required: true)
+  late int? value;
 
-    if (healthconnect != null) {
-      this.healthconnect = healthconnect;
-    }
+  // 'source' here does *not* does not determine the 'IntegrationSources' 
+  // foreign key for health connect on the backend (this will always be 'health_connect').
+  // It's just the health connect api's version of 'source', which is mapped to the 'IntegrationSources' table
+  // for deduplication (Apparently health connect does not offer the ability to 
+  // aggregate sources on its side on flutter.)
+  @JsonKey(required: true)
+  late String source;
+
+  HealthConnectEntry({this.id, value, DateTime? date, String? source}) {
+    this.date = date ?? DateTime.now();
+    this.source = source ?? 'unknown';
+    this.value = value;
   }
 
-  HealthConnectEntry copyWith({int? id, int? healthconnect, DateTime? date}) => HealthConnectEntry(
+  HealthConnectEntry copyWith({int? id, int? value, DateTime? date, String? source}) => HealthConnectEntry(
     id: id,
-    healthconnect: healthconnect ?? this.healthconnect,
+    value: value ?? this.value,
     date: date ?? this.date,
+    source: source ?? this.source
   );
 
   // Boilerplate

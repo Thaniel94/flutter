@@ -20,6 +20,10 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+dependencies {
+    // Add a dependency of Health Connect SDK
+    implementation ("androidx.health.connect:connect-client:1.1.0")
+}
 
 android {
     namespace = "de.wger.flutter"

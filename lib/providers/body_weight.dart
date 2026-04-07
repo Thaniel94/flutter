@@ -85,7 +85,7 @@ class BodyWeightProvider with ChangeNotifier {
 
   Future<WeightEntry> addEntry(WeightEntry entry) async {
     // Create entry and return it
-    final data = await baseProvider.post(entry.toJson(), baseProvider.makeUrl(BODY_WEIGHT_URL));
+    final data = await baseProvider.post(entry.toJson(), baseProvider.makeUrl(BODY_WEIGHT_URL));  
     final WeightEntry weightEntry = WeightEntry.fromJson(data);
     _entries.add(weightEntry);
     _entries.sort((a, b) => b.date.compareTo(a.date));

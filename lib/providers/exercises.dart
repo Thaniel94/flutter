@@ -400,7 +400,7 @@ class ExercisesProvider with ChangeNotifier {
       }
       // New exercise, fetch and insert to DB
     } else {
-      _logger.fine('New exercise $exerciseId, fetching from API');
+      // _logger.fine('New exercise $exerciseId, fetching from API');
       final exerciseData = await baseProvider.fetch(
         baseProvider.makeUrl(exerciseInfoUrlPath, id: exerciseId),
       );
@@ -417,7 +417,7 @@ class ExercisesProvider with ChangeNotifier {
                 lastFetched: DateTime.now(),
               ),
             );
-        _logger.finer('Saved exercise ${exercise.id!} to db cache');
+        // _logger.finer('Saved exercise ${exercise.id!} to db cache');
       }
     }
 

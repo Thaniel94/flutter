@@ -18,23 +18,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:wger/helpers/health_connect.dart';
 import 'package:wger/providers/health_connect.dart';
-import 'package:wger/providers/user.dart';
-import 'package:wger/widgets/measurements/charts.dart';
-import 'package:wger/widgets/measurements/helpers.dart';
 
 class DashboardHealthConnectWidget extends StatelessWidget {
   const DashboardHealthConnectWidget();
   
   @override
   Widget build(BuildContext context) {
-    final profile = context.read<UserProvider>().profile;
     final healthConnectProvider = context.read<HealthConnectProvider>();
-
-    final (entriesAll, entries7dAvg) = sensibleRange(
-      healthConnectProvider.items.map((e) => MeasurementChartEntry(e.healthconnect, e.date)).toList(),
-    );
 
     return Consumer<HealthConnectProvider>(
       builder: (context, _, _) => Card(
@@ -43,9 +34,9 @@ class DashboardHealthConnectWidget extends StatelessWidget {
           children: [
             ElevatedButton(
               onPressed: () async {
-                await importHealthData();
+                await healthConnectProvider.importHealthData();
               },
-              child: Text("Test Health Connect"),
+              child: const Text('Test Health Connect'),
             )
           ],
         ),

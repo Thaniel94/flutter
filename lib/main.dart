@@ -209,8 +209,16 @@ class MainApp extends StatelessWidget {
           create: (context) => HealthConnectProvider(
             WgerBaseProvider(Provider.of(context, listen: false)),
           ),
-          update: (context, base, previous) =>
-              previous ?? HealthConnectProvider(WgerBaseProvider(base)),
+          update: (context, auth, previous) {
+            final provider = previous ??
+                HealthConnectProvider(
+                  WgerBaseProvider(Provider.of(context, listen: false)),
+                );
+
+            provider.auth = auth;
+
+            return provider;
+          },
         ),
         ChangeNotifierProxyProvider<AuthProvider, GalleryProvider>(
           create: (context) => GalleryProvider(
